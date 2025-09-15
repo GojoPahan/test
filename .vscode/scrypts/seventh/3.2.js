@@ -1,0 +1,41 @@
+let fs = require('fs')
+S = fs.readFileSync("input.txt", "utf8")
+
+SubS = fs.readFileSync("word.txt", "utf8")
+
+n = S.length
+m = SubS.length
+
+hSubS = 0
+hS = 0
+k = 0
+
+var start = new Date()
+
+while(k <= m -1){
+    hSubS += SubS.charCodeAt(k)
+    hS += S.charCodeAt(k)
+    k++;
+}
+
+i = 0
+while(i <= n - m){
+    if(hSubS == hS){
+        j = 0
+        while(S[i + j] == SubS[j]){
+            j++
+        }
+        if(j == m){
+            var cur = new Date()
+            console.log(i + 1, cur - start);
+        }
+    }
+    i++
+    if(i <= n - m){
+        hS = hS + S.charCodeAt(i + m - 1) - S.charCodeAt(i - 1)
+    }
+}
+
+var end = new Date()
+
+console.log(end - start)
